@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server
+  labels:
+    app: server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server
+  template:
+    metadata:
+      labels:
+        app: server
+    spec:
+      containers:
+        - name: server
+          image: scheduling-library-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4444
+          envFrom:
+            - configMapRef:
+                name: scheduling-library-config
+            - secretRef:
+                name: scheduling-library-secret

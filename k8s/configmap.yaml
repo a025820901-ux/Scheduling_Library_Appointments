@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scheduling-library-config
+  labels:
+    app: scheduling-library
+data:
+  PORT: "4444"
